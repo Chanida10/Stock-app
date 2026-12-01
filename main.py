@@ -915,7 +915,7 @@ def stock_page(request: Request):
         """
 
     if not rows_html:
-        rows_html = '<tr><td colspan="7" class="empty">ยังไม่มีสินค้าในระบบ กรอกฟอร์มด้านบนเพื่อเพิ่มสินค้าได้เลย</td></tr>'
+        rows_html = '<tr><td colspan="7" class="empty">ยังไม่มีรายการ</td></tr>'
 
     mov_rows_html = ""
     for m in movements:
