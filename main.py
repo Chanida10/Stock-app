@@ -1239,3 +1239,13 @@ function resetForm() {{
 @app.post("/test-expiry-alert")
 async def test_expiry_alert():
     return await run_expiry_check_and_notify(force=True)
+
+@app.post("/webhook")
+async def line_webhook(request: Request):
+    body = await request.json()
+    print("LINE_WEBHOOK_BODY:", body, flush=True)
+    for event in body.get("events", []):
+        source = event.get("source", {})
+        if "groupId" in source:
+            print("FOUND_GROUP_ID:", source["groupId"], flush=True)
+    return {"status": "ok"}
