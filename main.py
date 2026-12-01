@@ -895,7 +895,6 @@ def stock_page(request: Request):
                     </div>
                     <div class="adj-row">
                         <input type="text" name="requester" placeholder="ผู้เบิก" class="who-in" />
-
                     </div>
                     <div class="adj-row">
                         <button type="submit" name="action" value="use" class="btn-use">เบิกใช้</button>
