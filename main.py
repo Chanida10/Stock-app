@@ -1055,10 +1055,7 @@ def stock_page(request: Request):
           <label for="requester">ผู้เบิก</label>
           <input id="requester" name="requester" type="text" placeholder="ระบุชื่อผู้เบิก" />
         </div>
-        <div>
-          <label for="checker">ผู้เช็คของ</label>
-          <input id="checker" name="checker" type="text" placeholder="ระบุชื่อผู้เช็คของ" />
-        </div>
+        
       </div>
       <div class="actions">
         <button type="submit" class="btn-primary">บันทึกสินค้า</button>
