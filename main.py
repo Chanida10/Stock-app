@@ -1078,7 +1078,7 @@ def stock_page(request: Request):
           <input id="chk_counted" name="counted_balance" type="number" step="any" min="0" value="0" required />
         </div>
         <div>
-          <label for="chk_checker">ผู้เช็คของ *</label>
+          <label for="chk_checker">ผู้เช็คของ</label>
           <input id="chk_checker" name="checker" type="text" placeholder="ระบุชื่อผู้เช็คของ" required />
         </div>
         <div>
