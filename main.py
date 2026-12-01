@@ -832,7 +832,7 @@ def stock_page(request: Request):
     elif err in ("notfound", "action"):
         banner = '<div class="alert err">ไม่พบรายการสินค้าหรือคำสั่งทำรายการไม่ถูกต้อง</div>'
 
-    sku_options_html = '<option value="">-- เลือกสินค้า --</option>'
+    sku_options_html = '<option value="">-- เลือกรายการ --</option>'
     for it in items:
         sku_options_html += f'<option value="{it["sku"]}">{it["sku"]} - {it["name"]} (คงเหลือ {it["balance"]:g})</option>'
 
