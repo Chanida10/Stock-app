@@ -1044,7 +1044,7 @@ def stock_page(request: Request):
           <input id="name" name="name" type="text" placeholder="เช่น นมสดพาสเจอร์ไรส์" required />
         </div>
         <div>
-          <label for="balance">จำนวนคงเหลือ (ต้องมากกว่า 0 ถึงจะแจ้งเตือน)</label>
+          <label for="balance">จำนวน</label>
           <input id="balance" name="balance" type="number" step="any" min="0" value="1" required />
         </div>
         <div>
