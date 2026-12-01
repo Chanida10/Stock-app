@@ -1056,9 +1056,9 @@ def stock_page(request: Request):
           <input id="requester" name="requester" type="text" placeholder="ระบุชื่อผู้เบิก" />
         </div>
         
-      </div>
-      <div class="actions">
-        <button type="submit" class="btn-primary">บันทึกสินค้า</button>
+       </div>
+       <div class="actions">
+         <button type="submit" class="btn-primary">บันทึกรายการ</button>
       <div class="hint">* ระบบแจ้งเตือน LINE ทุกวันเวลา 06:00 น. (รายการที่คงเหลือ &gt; 0 และหมดอายุวันนี้ หรือเหลืออีก 3 วัน)</div>
     </form>
   </div>
