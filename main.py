@@ -980,7 +980,7 @@ def stock_page(request: Request):
   .links a {{ margin-left: 12px; color: #2563eb; text-decoration: none; font-size: 14px; }}
   .links a:hover {{ text-decoration: underline; }}
   .card {{ background: #fff; border-radius: 10px; padding: 18px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); margin-bottom: 18px; }}
-  .grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 12px; }}
+  .grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }}
   .grid > div {{ min-width: 0; }}
   label {{ display: block; font-size: 13px; margin-bottom: 4px; color: #374151; }}
   input, select {{ width: 100%; box-sizing: border-box; padding: 7px 9px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px; }}
