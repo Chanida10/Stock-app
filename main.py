@@ -894,7 +894,7 @@ def stock_page(request: Request):
                         <input type="number" name="qty" step="any" min="0.01" value="1" class="qty-in" required />
                     </div>
                     <div class="adj-row">
-                        <input type="text" name="requester" placeholder="ผู้เบิก" class="who-in" />
+                        <input type="text" name="requester" placeholder="ผู้เบิก"
                     </div>
                     <div class="adj-row">
                         <button type="submit" name="action" value="use" class="btn-use">ใช้ไป</button>
