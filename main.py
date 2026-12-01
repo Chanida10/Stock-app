@@ -363,7 +363,7 @@ async def run_expiry_check_and_notify(force: bool = False) -> Dict[str, Any]:
         return {
             "sent": False,
             "reason": "no_expiring_items",
-            "message": "ไม่มีสินค้าที่หมดอายุวันนี้หรือเหลืออีก 3 วัน",
+            "message": "ไม่มีรายการที่หมดอายุวันนี้หรือเหลืออีก 3 วัน",
             "data": data,
         }
 
@@ -810,7 +810,7 @@ def stock_page(request: Request):
 
     banner = ""
     if saved:
-        banner = '<div class="alert ok">บันทึก/แก้ไขข้อมูลสินค้าและล็อตเรียบร้อยแล้ว</div>'
+        banner = '<div class="alert ok">บันทึก/แก้ไขข้อมูลรายการและล็อตเรียบร้อยแล้ว</div>'
     elif checked:
         banner = '<div class="alert ok">บันทึกการตรวจนับสต็อกประจำวันและรายชื่อผู้เช็คของเรียบร้อยแล้ว</div>'
     elif moved == "use":
@@ -820,17 +820,17 @@ def stock_page(request: Request):
     elif moved == "return":
         banner = '<div class="alert ok">บันทึก "ส่งคืน" พร้อมผู้เบิก/ผู้เช็คของเรียบร้อยแล้ว</div>'
     elif deleted:
-        banner = '<div class="alert warn">ลบรายการสินค้าเรียบร้อยแล้ว</div>'
+        banner = '<div class="alert warn">ลบรายการเรียบร้อยแล้ว</div>'
     elif err == "date":
         banner = '<div class="alert err">กรุณาเลือกวันหมดอายุให้ถูกต้อง</div>'
     elif err == "empty":
-        banner = '<div class="alert err">กรุณากรอกรหัสสินค้า (SKU) และชื่อสินค้าให้ครบ</div>'
+        banner = '<div class="alert err">กรุณากรอกรหัสรายการ (SKU) และชื่อรายการให้ครบ</div>'
     elif err == "qty":
         banner = '<div class="alert err">จำนวนต้องมากกว่า 0</div>'
     elif err == "checker":
-        banner = '<div class="alert err">กรุณาเลือกสินค้าและระบุ "ผู้เช็คของ" ก่อนบันทึกการตรวจนับรายวัน</div>'
+        banner = '<div class="alert err">กรุณาเลือกรายการและระบุ "ผู้เช็คของ" ก่อนบันทึกการตรวจนับรายวัน</div>'
     elif err in ("notfound", "action"):
-        banner = '<div class="alert err">ไม่พบรายการสินค้าหรือคำสั่งทำรายการไม่ถูกต้อง</div>'
+        banner = '<div class="alert err">ไม่พบรายการหรือคำสั่งทำรายการไม่ถูกต้อง</div>'
 
     sku_options_html = '<option value="">-- เลือกรายการ --</option>'
     for it in items:
@@ -1059,16 +1059,12 @@ def stock_page(request: Request):
       </div>
       <div class="actions">
         <button type="submit" class="btn-primary">บันทึกสินค้า</button>
-        <button type="button" class="btn-secondary" onclick="document.getElementById('expiry_date').value='{today_iso}'">ตั้งหมดอายุวันนี้ ({today_iso})</button>
-        <button type="button" class="btn-secondary" onclick="document.getElementById('expiry_date').value='{plus3}'">ตั้งเหลืออีก 3 วัน ({plus3})</button>
-        <button type="button" class="btn-secondary" onclick="resetForm()">ล้างฟอร์ม</button>
-      </div>
-      <div class="hint">* ระบบแจ้งเตือน LINE ทุกวันเวลา 06:00 น. (สินค้าที่คงเหลือ &gt; 0 และหมดอายุวันนี้ หรือเหลืออีก 3 วัน)</div>
+      <div class="hint">* ระบบแจ้งเตือน LINE ทุกวันเวลา 06:00 น. (รายการที่คงเหลือ &gt; 0 และหมดอายุวันนี้ หรือเหลืออีก 3 วัน)</div>
     </form>
   </div>
 
   <div class="card">
-    <h2>ตรวจนับสต็อกประจำวัน (กรณีไม่มีการเบิกเพิ่มหรือส่งคืน แต่เช็คของและบันทึกผู้เช็ค)</h2>
+    <h2>ตรวจนับสต็อกประจำวัน</h2>
     <form method="post" action="/stock/check-daily" id="dailyCheckForm">
       <div class="grid">
         <div>
@@ -1110,7 +1106,7 @@ def stock_page(request: Request):
           <th class="num">คงเหลือรวม</th>
           <th>รายละเอียดล็อต / วันหมดอายุ</th>
           <th>แจ้งเตือน &amp; การเช็ควันนี้</th>
-          <th>เบิกใช้ / เบิกเพิ่ม-ล็อตใหม่ / ส่งคืน</th>
+          <th>ใช้ไป / เบิกเพิ่ม-ล็อตใหม่ / ส่งคืน</th>
           <th>จัดการ</th>
         </tr>
       </thead>
@@ -1121,7 +1117,7 @@ def stock_page(request: Request):
   </div>
 
   <div class="card">
-    <h2>ประวัติการตรวจนับสต็อกรายวัน (บันทึกผู้เช็คของ)</h2>
+    <h2>ประวัติการตรวจนับสต็อกรายวัน</h2>
     <table>
       <thead>
         <tr>
