@@ -826,7 +826,7 @@ def stock_page(request: Request):
     elif err == "empty":
         banner = '<div class="alert err">กรุณากรอกรหัสรายการ (SKU) และชื่อรายการให้ครบ</div>'
     elif err == "qty":
-        banner = '<div class="alert err">จำนวนต้องมากกว่า 0</div>'
+        banner = '<div class="alert err">จำนวน</div>'
     elif err == "checker":
         banner = '<div class="alert err">กรุณาเลือกรายการและระบุ "ผู้เช็คของ" ก่อนบันทึกการตรวจนับรายวัน</div>'
     elif err in ("notfound", "action"):
