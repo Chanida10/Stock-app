@@ -305,7 +305,7 @@ def build_line_message(data: Dict[str, List[Dict[str, Any]]]) -> Optional[str]:
     if not expired_today and not in_three_days:
         return None
 
-    lines: List[str] = [f"แจ้งเตือนวันหมดอายุสินค้า ({data['today']})"]
+    lines: List[str] = [f"แจ้งเตือนวันหมดอายุ ({data['today']})"]
 
     if expired_today:
         lines.append("\n[หมดอายุวันนี้]")
